@@ -5,7 +5,7 @@ theme: ml
 tags: ["graph-neural-network"]
 author: "Simon Popelier"
 summary: "Encoding structure and position for attention on graphs."
-js: ["molecule_pe.js", "laplacian_similarity.js", "random_walk_similarity.js"]
+js: ["world_pe.js", "laplacian_similarity.js", "random_walk_similarity.js"]
 ---
 
 ## Attention to graphs
@@ -17,8 +17,8 @@ To make this transition, we need to change a crucial point in the recipe: positi
 To do this, we need to ask ourselves what makes a particular node stand out from others in a given graph.
 
 <figure>
-    <img src="/imgs/graph-positional-encoding/molecule.svg" alt= "Atom difference" width="100%">
-    <figcaption>Molecule <i>CC(C)(C)c1ccc2occ(CC(=O)Nc3ccccc3F)c2c1</i> as a graph. What can differentiate atoms from a Transformer perspective?</figcaption>
+    <img src="/imgs/graph-positional-encoding/world_graph.svg" alt= "Atom difference" width="100%">
+    <figcaption>A map of the world (<a href="https://github.com/mledoze/countries">mledoze</a>) as a graph, how does a Neural Network look at it?</figcaption>
 </figure>
 
 > Note that, we are speaking here of the graph as a structure without additional information on nodes. External node features including their geometric position in space can of course be leveraged in a graph Transformer model, but are not the topic of this article.
@@ -37,8 +37,7 @@ This allows a Transformer model to assimilate in which part of the graph it oper
 
 <figure style="padding-left: 0px;margin-left: 0px;">
 <div id="laplacian_similarity"></div>
-<figcaption>Laplacian encoding node similarity on a molecule from the 
-<a href="https://paperswithcode.com/dataset/zinc">ZINC dataset</a>. Hover nodes to reveal the raw attention weights from one node to all the others using the first 10 eigenvectors.</figcaption>
+<figcaption>Laplacian encoding node similarity on a world map. Hover nodes to reveal the raw attention weights from one node to all the others using the first 10 eigenvectors.</figcaption>
 </figure>
 
 This mechanism is also inherently lacking in message-passing ([MPNN](https://paperswithcode.com/method/mpnn)) models, so these embeddings are also used in these paradigms.
@@ -73,7 +72,7 @@ One popular method is [Random Walk encodings](https://arxiv.org/abs/2110.07875).
 
 <figure style="padding-left: 0px;margin-left: 0px;">
 <div id="random_walk"></div>
-<figcaption>Random walk encoding node similarity from the <a href="https://paperswithcode.com/dataset/zinc">ZINC dataset</a>. Hover nodes to reveal the raw attention weights from one node to all the others using the first 10 path length.</figcaption>
+<figcaption>Random walk encoding node similarity on a world map. Hover nodes to reveal the raw attention weights from one node to all the others using the first 10 path length.</figcaption>
 </figure>
 
 In the same way, [PyG](https://pyg.org/) allows for such encoding:
