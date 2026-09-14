@@ -5,6 +5,7 @@ theme: ml
 tags: ["graph-structure-learning", "practice"]
 author: "Simon Popelier"
 summary: "Experiment on Graph Structure Learning using a toy Metro synthetic dataset."
+js: ["metro_gsl_data.js", "metro_gsl_traffic.js", "metro_gsl_reconstruction.js", "metro_gsl_noise.js"]
 ---
 
 ## Objective
@@ -44,7 +45,7 @@ Traffic is generated synthetically as well. Each node starts with a random numbe
 
 Two parameters control the uncertainty of the data: additive noise and multiplicative noise.
 
-<img src="/imgs/metro-gsl/traffic-signal.png" alt="Synthetic metro traffic" width="100%">
+<div id="metro-gsl-traffic-viz"></div>
 
 ### Prediction task
 
@@ -115,8 +116,6 @@ Since the data follows a Markov process, a Markov model (MM/HMM) is the obvious 
 
 This experiment tracks how the learned graph evolves as the network trains.
 
-<img src="/imgs/metro-gsl/reconstruction-steps-graph.png" alt="Graph construction during learning" width="100%">
-
 The two graphs are compared with two metrics: **recall** and **precision**.
 
 $$
@@ -127,7 +126,8 @@ $$
 \text{precision} = \frac{\text{Nb edges correctly learned}}{\text{Total nb learned edges}}
 $$
 
-<img src="/imgs/metro-gsl/precision-recall.png" alt="Graph construction precision recall" width="100%">
+<!-- reconstruction-steps-graph.png and precision-recall.png merged into one interactive component: a training-step slider drives both the graph view and the precision/recall curve. -->
+<div id="metro-gsl-reconstruction-viz"></div>
 
 At initialization, the graph is quasi-complete — every pair of nodes is connected, a side effect of the `kaiming_uniform` initialization. To satisfy the sparsity constraint, it then collapses to fully disconnected, before the model gradually learns the right balance and recovers the exact graph. These phases are visible in the illustration above.
 
@@ -153,8 +153,6 @@ $$
 
 Learning is affected by noise, but the model still converges.
 
-<img src="/imgs/metro-gsl/multiplicative-noise.png" alt="Multiplicative noise" width="100%">
-
 #### Additive noise
 
 Additive noise follows the same pattern:
@@ -169,11 +167,10 @@ $$
 a_i \sim U\left(-\frac{\text{level}}{2}, \frac{\text{level}}{2}\right)
 $$
 
-<img src="/imgs/metro-gsl/additiv-noise.png" alt="Additive noise" width="100%">
-
 The graph is also recovered despite the noise. At an additive noise level of 0.1, the graph under construction already shows the beginning of the reference network's structure.
 
-<img src="/imgs/metro-gsl/noise-graph.png" alt="Noisy data graph" width="100%">
+<!-- multiplicative-noise.png, additiv-noise.png and noise-graph.png merged into one interactive component: a toggle switches between the two noise curves, and clicking a point shows the corresponding learned graph. -->
+<div id="metro-gsl-noise-viz"></div>
 
 ## Conclusion
 
