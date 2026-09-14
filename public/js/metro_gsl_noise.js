@@ -155,15 +155,9 @@
   }
 
   function positionSelMarker() {
-    if (kind !== "additive" || selected.note) {
-      // default snapshot belongs to the additive series at level 0.1
-      if (kind === "additive") {
-        selMarker.style("display", null).attr("cx", x(selected.level)).attr("cy", y(selected.recall));
-      } else {
-        selMarker.style("display", "none");
-      }
-      return;
-    }
+    // `selected` always tracks a point on the currently active (kind) series --
+    // kept in sync by selectKind() and the dot click handler -- so the marker
+    // just follows it, regardless of which noise kind is showing.
     selMarker.style("display", null).attr("cx", x(selected.level)).attr("cy", y(selected.recall));
   }
 

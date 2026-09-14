@@ -81,7 +81,8 @@
     .style("font-family", "var(--font-sans)").style("font-size", "0.75rem").style("color", textColor)
     .style("background", cssVar("--surface", "#f4f2ec")).style("border", "1px solid " + borderColor)
     .style("border-radius", "6px").style("padding", "0.4rem 0.6rem").style("pointer-events", "none")
-    .style("position", "absolute").style("visibility", "hidden").style("white-space", "nowrap");
+    .style("position", "absolute").style("top", "0").style("left", "0")
+    .style("visibility", "hidden").style("white-space", "nowrap");
   root.style("position", "relative");
 
   const bisect = d3.bisector((d) => d).left;
@@ -102,7 +103,13 @@
         series.map((s, si) => `<span style="color:${SERIES_COLOR[si % SERIES_COLOR.length]}">●</span> ${SERIES_LABEL[si] || s.id}: ${s.values[i].toFixed(1)}`).join("<br>")
       );
       const [px, py] = d3.pointer(event, root.node());
-      tooltip.style("left", px + 14 + "px").style("top", py + "px");
+      const rootWidth = root.node().clientWidth;
+      const rootHeight = root.node().clientHeight;
+      const tooltipWidth = tooltip.node().offsetWidth;
+      const tooltipHeight = tooltip.node().offsetHeight;
+      const left = Math.min(px + 14, Math.max(0, rootWidth - tooltipWidth - 4));
+      const top = Math.min(py, Math.max(0, rootHeight - tooltipHeight - 4));
+      tooltip.style("left", left + "px").style("top", top + "px");
     });
 
   // ---- legend ----

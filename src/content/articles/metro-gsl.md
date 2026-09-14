@@ -5,7 +5,7 @@ theme: ml
 tags: ["graph-structure-learning", "practice"]
 author: "Simon Popelier"
 summary: "Experiment on Graph Structure Learning using a toy Metro synthetic dataset."
-js: ["metro_gsl_data.js", "metro_gsl_traffic.js", "metro_gsl_reconstruction.js", "metro_gsl_noise.js"]
+js: ["metro_gsl_network.js", "metro_gsl_data.js", "metro_gsl_traffic.js", "metro_gsl_reconstruction.js", "metro_gsl_noise.js"]
 ---
 
 ## Objective
@@ -26,7 +26,7 @@ Data combines two elements:
 The metro network is built from a manual configuration specifying each line and its intersections with the others.
 
 <figure style="max-width: 640px; margin-left: auto; margin-right: auto;">
-<img src="/imgs/metro-gsl/metro-lines.svg" alt="A schematic subway network with two lines crossing at a shared intersection station." width="100%">
+<div id="metro-gsl-network-viz"></div>
 <figcaption>Two lines sharing an intersection station.</figcaption>
 </figure>
 
