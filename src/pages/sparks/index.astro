@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SparkCard from '../../components/SparkCard.astro';
-import SparkOrb from '../../components/SparkOrb.astro';
+import SparkButton from '../../components/SparkButton.astro';
 import { SPARK_PALETTE } from '../../lib/spark-art';
 import { THEME_META } from '../../lib/themes';
 
@@ -24,7 +24,7 @@ const heroSeed = heroSpark ? `hero-${heroSpark.id}` : 'hero-spark';
 	<p class="sparks-intro">Short-form notes.</p>
 
 	<div class="spark-random-hero">
-		<SparkOrb seed={heroSeed} colors={SPARK_PALETTE} size={148} ariaLabel="Jump to a random spark" />
+		<SparkButton seed={heroSeed} colors={SPARK_PALETTE} size={148} ariaLabel="Jump to a random spark" />
 		<div class="spark-random-hero-text">
 			<p class="spark-random-label">Not sure where to start?</p>
 			<p class="spark-random-hint">Click the spark to jump to a random one.</p>
@@ -69,7 +69,7 @@ const heroSeed = heroSpark ? `hero-${heroSpark.id}` : 'hero-spark';
 		});
 	});
 
-	randomBtn?.addEventListener('click', () => {
+	randomBtn?.addEventListener('spark:go', () => {
 		const visible = Array.from(document.querySelectorAll<HTMLAnchorElement>('.spark-card')).filter(
 			(card) => card.style.display !== 'none',
 		);
