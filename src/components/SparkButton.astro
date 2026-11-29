@@ -1,0 +1,23 @@
+---
+/*
+ * The "jump to a random spark" button, behind the SPARK_STYLE flag
+ * (spark-art.ts, or PUBLIC_SPARK_STYLE in the environment). Both components
+ * take the same props and fire the same `spark:go` event.
+ */
+import SparkOrb from './SparkOrb.astro';
+import SparkStar from './SparkStar.astro';
+import { SPARK_STYLE, type SparkStyle } from '../lib/spark-art';
+
+type Props = {
+	seed: string;
+	colors?: string[];
+	size?: number;
+	id?: string;
+	ariaLabel?: string;
+};
+
+const envStyle = import.meta.env.PUBLIC_SPARK_STYLE as SparkStyle | undefined;
+const style: SparkStyle = envStyle === 'orb' || envStyle === 'star' ? envStyle : SPARK_STYLE;
+---
+
+{style === 'orb' ? <SparkOrb {...Astro.props} /> : <SparkStar {...Astro.props} />}

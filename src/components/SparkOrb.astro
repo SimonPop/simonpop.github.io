@@ -300,5 +300,12 @@ const filterId = `${id}-goo`;
 		orb.addEventListener('blur', rest);
 	}
 
+	// Same contract as SparkStar: pages listen for `spark:go`, not `click`, so
+	// either component can sit behind the SPARK_STYLE flag. The orb has no
+	// click animation, so it fires straight away.
+	document.querySelectorAll<HTMLButtonElement>('.spark-orb').forEach((orb) =>
+		orb.addEventListener('click', () => orb.dispatchEvent(new CustomEvent('spark:go', { bubbles: true }))),
+	);
+
 	document.querySelectorAll<HTMLButtonElement>('.spark-orb').forEach(setupOrb);
 </script>

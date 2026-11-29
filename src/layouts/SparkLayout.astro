@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import SparkOrb from '../components/SparkOrb.astro';
+import SparkButton from '../components/SparkButton.astro';
 import { THEME_META, type ThemeKey } from '../lib/themes';
 import { SPARK_PALETTE } from '../lib/spark-art';
 
@@ -47,7 +47,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
 		{
 			otherSlugs.length > 0 && (
 				<div class="spark-next" data-other-slugs={JSON.stringify(otherSlugs)}>
-					<SparkOrb seed={`next-${slug}`} colors={SPARK_PALETTE} size={130} ariaLabel="Jump to a random spark" />
+					<SparkButton seed={`next-${slug}`} colors={SPARK_PALETTE} size={130} ariaLabel="Jump to a random spark" />
 					<p class="spark-next-hint">Next random spark</p>
 				</div>
 			)
@@ -59,8 +59,8 @@ const formattedDate = date.toLocaleDateString('en-US', {
 
 <script>
 	const wrap = document.querySelector<HTMLElement>('.spark-next');
-	const btn = wrap?.querySelector('.spark-orb');
-	btn?.addEventListener('click', () => {
+	const btn = wrap?.querySelector('.spark-orb, .spark-star');
+	btn?.addEventListener('spark:go', () => {
 		const slugs = JSON.parse(wrap?.dataset.otherSlugs ?? '[]') as string[];
 		if (slugs.length === 0) return;
 		const pick = slugs[Math.floor(Math.random() * slugs.length)];

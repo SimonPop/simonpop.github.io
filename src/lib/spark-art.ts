@@ -245,3 +245,11 @@ export function renderSparkSvg({
 		`<defs>${defs.join('')}</defs>${shapes.join('')}</svg>`
 	);
 }
+
+/*
+ * Which "random spark" button the site draws: the cartoon star (SparkStar)
+ * or the original liquid orb (SparkOrb), kept for comparison. Override
+ * without editing this file with PUBLIC_SPARK_STYLE=orb npm run dev.
+ */
+export type SparkStyle = 'star' | 'orb';
+export const SPARK_STYLE: SparkStyle = 'star';

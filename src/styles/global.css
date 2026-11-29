@@ -63,6 +63,16 @@
 	   every page now shares the one accent — but the name still reads well
 	   wherever it's used: "this element picks up the page's accent colour". */
 	--theme-color: var(--accent);
+
+	/* The little star (SparkStar.astro): shades of the accent green only,
+	   mixed from it so they follow it if it ever changes. */
+	--star-ray-1: var(--accent);
+	--star-ray-2: color-mix(in srgb, var(--accent) 62%, white);
+	--star-ray-3: color-mix(in srgb, var(--accent) 72%, black);
+	--star-ray-4: color-mix(in srgb, var(--accent) 38%, white);
+	--star-glow: color-mix(in srgb, var(--accent) 55%, white);
+	--star-core: color-mix(in srgb, var(--accent) 75%, white);
+	--star-core-hot: color-mix(in srgb, var(--accent) 6%, white);
 }
 
 * {
